@@ -1,6 +1,6 @@
 spring:
   application:
-    name: ifs18005-p6-pbo2026-springboot-cashflow
+    name: ifs25053-p6-pbo2026-springboot-cashflow
   datasource:
     url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
     username: ${DB_USERNAME}
@@ -24,13 +24,17 @@ server:
     session:
       timeout: 8h
       cookie:
-        name: TODOLISTSESSION
+        name: CASHFLOWSESSION
         http-only: true
 
 app:
   root-username: ${ROOT_USERNAME:admin}
   root-password: ${ROOT_PASSWORD:admin}
   upload-dir: ${UPLOAD_DIR:uploads}
+  openai:
+    endpoint: ${OPENAI_ENDPOINT:https://delcom.org/api/v1}
+    key: ${OPENAI_KEY:}
+    model: ${OPENAI_MODEL:}
 
 vaadin:
   launch-browser: false
