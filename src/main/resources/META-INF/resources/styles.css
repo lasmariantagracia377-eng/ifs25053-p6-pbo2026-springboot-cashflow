@@ -1,0 +1,34 @@
+body { background: #F8FAFC; }
+
+.page-card { background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.12); padding: 24px;
+  display: flex; flex-direction: column; gap: 12px; }
+.auth-card { width: 100%; max-width: 400px; }
+.profile-card { width: 100%; max-width: 520px; }
+.app-title { font-size: 1.25rem; margin: 0; color: #2563EB; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; width: 100%; }
+.stat-card { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1);
+  display: flex; flex-direction: column; gap: 4px; }
+.stat-title { font-size: .8rem; color: #6B7280; }
+.stat-value { font-size: 1.25rem; font-weight: 700; }
+.stat-income { color: #16A34A; }
+.stat-expense { color: #DC2626; }
+
+.thumb { height: 40px; border-radius: 6px; cursor: pointer; }
+.preview-frame { max-height: 65vh; overflow: auto; }
+.preview-frame img { cursor: zoom-in; display: block; }
+
+/* Hover pointer */
+vaadin-button, vaadin-menu-bar-item, vaadin-context-menu-item, vaadin-tab, vaadin-drawer-toggle,
+vaadin-upload vaadin-button, vaadin-side-nav-item, vaadin-grid-sorter, a { cursor: pointer; }
+vaadin-button[disabled], vaadin-button[disabled] * { cursor: not-allowed; }
+
+/* Loading indicator global */
+.v-loading-indicator { height: 4px; background: #2563EB;
+  box-shadow: 0 0 10px #2563EB, 0 0 5px #60A5FA; animation: cf-glow 1s ease-in-out infinite alternate; }
+@keyframes cf-glow { from { opacity: .5; } to { opacity: 1; } }
+
+/* Dialog: header biru, footer abu-abu, tombol di kanan */
+.cf-dialog::part(header) { background: #2563EB; color: #fff; }
+.cf-dialog [slot="title"], .cf-dialog h2 { color: #fff; }
+.cf-dialog::part(footer) { background: #F3F4F6; border-top: 1px solid #E5E7EB; justify-content: flex-end; }
