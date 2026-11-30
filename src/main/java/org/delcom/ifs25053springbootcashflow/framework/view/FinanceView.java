@@ -56,6 +56,7 @@ public class FinanceView extends VerticalLayout {
         this.storage = storage;
         this.users = users;
         this.grid = new TransactionGrid(presenter, this::confirmDelete);
+        getElement().setAttribute("role", "main");
         setSizeFull();
 
         Div cards = new Div(
@@ -66,17 +67,20 @@ public class FinanceView extends VerticalLayout {
         cards.addClassName("stat-grid");
 
         search.setPlaceholder("Cari keterangan...");
+        search.setAriaLabel("Cari keterangan");
         search.setPrefixComponent(VaadinIcon.SEARCH.create());
         search.setClearButtonVisible(true);
         search.setValueChangeMode(ValueChangeMode.LAZY);
         search.addValueChangeListener(e -> refresh());
 
+        filter.setLabel("Tipe");
         filter.setItems(TransactionTypeFilter.values());
         filter.setItemLabelGenerator(TransactionTypeFilter::label);
         filter.setValue(TransactionTypeFilter.ALL);
         filter.setAllowCustomValue(false);
         filter.addValueChangeListener(e -> refresh());
 
+        sort.setLabel("Urutkan");
         sort.setItems(SortOption.values());
         sort.setItemLabelGenerator(SortOption::label);
         sort.setValue(SortOption.NEWEST_FIRST);

@@ -39,6 +39,7 @@ public class UserTransactionsView extends VerticalLayout implements HasUrlParame
         this.finance = finance;
         this.presenter = presenter;
         this.grid = new TransactionGrid(presenter, null); // read-only
+        getElement().setAttribute("role", "main");
         setSizeFull();
         add(title, balance, grid);
         expand(grid);

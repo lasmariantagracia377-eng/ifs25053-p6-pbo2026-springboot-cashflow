@@ -25,6 +25,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
     public UsersView(IUserRepository users, UserUseCase userUseCase) {
         this.users = users;
         this.userUseCase = userUseCase;
+        getElement().setAttribute("role", "main");
         setSizeFull();
         grid.addColumn(User::id).setHeader("ID").setSortable(true).setFlexGrow(0).setWidth("80px");
         grid.addColumn(User::username).setHeader("Username").setSortable(true);

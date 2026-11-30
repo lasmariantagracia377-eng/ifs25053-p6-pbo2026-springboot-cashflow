@@ -5,7 +5,7 @@ import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
@@ -35,6 +35,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
     public LoginView(AuthUseCase auth, IUserRepository users) {
         this.auth = auth;
         this.users = users;
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
@@ -49,7 +50,11 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         loginButton.addClickShortcut(Key.ENTER);
         loginButton.addClickListener(e -> submit());
 
-        PageCard card = new PageCard(new H2("Masuk ke Cashflow"), username, password, progress, loginButton,
+        H1 heading = new H1("Masuk ke Cashflow");
+        heading.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        heading.getStyle().set("margin", "0");
+
+        PageCard card = new PageCard(heading, username, password, progress, loginButton,
                 new RouterLink("Belum punya akun? Daftar", RegisterView.class));
         card.addClassName("auth-card");
         add(card);

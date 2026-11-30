@@ -1,5 +1,6 @@
 package org.delcom.ifs25053springbootcashflow;
 
+import com.vaadin.flow.server.AppShellSettings;
 import org.delcom.ifs25053springbootcashflow.adapter.storage.FileStorage;
 import org.delcom.ifs25053springbootcashflow.config.AppConfig;
 import org.delcom.ifs25053springbootcashflow.domain.repository.IFinanceAiService;
@@ -77,10 +78,18 @@ class AppTest {
 
     @Test
     void mainRunsSpringApplication() throws Exception {
+        String[] args = {"--test"};
         try (MockedStatic<SpringApplication> spring = Mockito.mockStatic(SpringApplication.class)) {
-            App.main(new String[]{});
-            spring.verify(() -> SpringApplication.run(App.class, new String[]{}));
+            App.main(args);
+            spring.verify(() -> SpringApplication.run(App.class, args));
         }
-        assertNotNull(new App());
+    }
+
+    @Test
+    void configurePageSetsTitleAndMeta() {
+        AppShellSettings settings = Mockito.mock(AppShellSettings.class);
+        new App().configurePage(settings);
+        Mockito.verify(settings).setPageTitle("Cashflow");
+        Mockito.verify(settings).addMetaTag(Mockito.eq("description"), Mockito.anyString());
     }
 }

@@ -36,6 +36,7 @@ public class ProfileView extends VerticalLayout {
         this.users = users;
         this.userUseCase = userUseCase;
         this.storage = storage;
+        getElement().setAttribute("role", "main");
         username.setReadOnly(true);
         username.setWidthFull();
         fullName.setWidthFull();

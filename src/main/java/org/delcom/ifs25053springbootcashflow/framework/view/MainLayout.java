@@ -47,6 +47,8 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
         appTitle.addClassName("app-title");
 
         SideNav nav = new SideNav();
+        nav.getElement().setAttribute("role", "navigation");
+        nav.getElement().setAttribute("aria-label", "Menu utama");
         nav.addItem(new SideNavItem("Catatan Keuangan", FinanceView.class, VaadinIcon.WALLET.create()));
         nav.addItem(new SideNavItem("Profil", ProfileView.class, VaadinIcon.USER.create()));
         if (me.isAdmin()) {
@@ -67,6 +69,7 @@ public class MainLayout extends AppLayout implements BeforeEnterObserver {
 
         Span name = new Span(me.fullName());
         HorizontalLayout bar = new HorizontalLayout(new DrawerToggle(), appTitle, name, menu);
+        bar.getElement().setAttribute("role", "banner");
         bar.setWidthFull();
         bar.setAlignItems(FlexComponent.Alignment.CENTER);
         bar.expand(appTitle);

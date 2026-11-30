@@ -3,7 +3,7 @@ package org.delcom.ifs25053springbootcashflow.framework.view;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.progressbar.ProgressBar;
@@ -35,6 +35,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
     public RegisterView(AuthUseCase auth, IUserRepository users) {
         this.auth = auth;
         this.users = users;
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
@@ -49,7 +50,11 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         registerButton.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         registerButton.addClickListener(e -> submit());
 
-        PageCard card = new PageCard(new H2("Daftar Akun"), fullName, username, password, confirm, progress,
+        H1 heading = new H1("Daftar Akun");
+        heading.getStyle().set("font-size", "var(--lumo-font-size-xxl)");
+        heading.getStyle().set("margin", "0");
+
+        PageCard card = new PageCard(heading, fullName, username, password, confirm, progress,
                 registerButton, new RouterLink("Sudah punya akun? Masuk", LoginView.class));
         card.addClassName("auth-card");
         add(card);
